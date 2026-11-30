@@ -13,6 +13,8 @@ window.SITE = {
 
     // News on the home page (newest first)
     news: [
+        { d: '2026-11-30', lk: { en: "Digital Finance for Supervision", ro: "Digital Finance for Supervision" }, en: 'Talk at the European Central Bank (Frankfurt am Main), at the MSCA DIGITAL workshop Digital Finance for Supervision: “AI Listening to Central Banks: From Words to Markets and Macroeconomic Outcomes”, joint work with Antoaneta Amza, Rahul Tak and Ștefan-Daniel Caliman. Member of the organising committee and chair of the PhD session on explainable AI.', ro: 'Prezentare la Banca Centrală Europeană (Frankfurt am Main), la workshop-ul MSCA DIGITAL Digital Finance for Supervision: „AI Listening to Central Banks: From Words to Markets and Macroeconomic Outcomes”, împreună cu Antoaneta Amza, Rahul Tak și Ștefan-Daniel Caliman. Membru în comitetul de organizare și moderator al sesiunii doctorale despre explainable AI.', href: 'https://digital-ai-finance.github.io/digital-finance-supervision/',
+          img: ['n_ecb_1.jpg', 'n_ecb_2.jpg', 'n_ecb_3.jpg'] },
         { d: '2026-11-17', lk: { en: "Opera Omnia and Georgescu Roegen diplomas", ro: "Diplomele Opera Omnia și Georgescu Roegen" }, en: 'Opera Omnia and Georgescu Roegen diplomas from the Bucharest University of Economic Studies, at the research awards ceremony, for articles published in 2025 in Q1 and Q2 international journals.', ro: 'Diplomele Opera Omnia și Georgescu Roegen din partea Academiei de Studii Economice din București, la festivitatea de premiere a rezultatelor cercetării, pentru articolele publicate în 2025 în reviste internaționale Q1 și Q2.', href: 'https://lnkd.in/p/gnq44Gfv',
           img: ['n_premiere_1.jpg', 'n_premiere_2.jpg', 'n_premiere_3.jpg'] },
         { d: '2026-11-12', lk: { en: "CIEP 2026", ro: "CIEP 2026" }, en: 'Invited expert at CIEP 2026, the 24th Conference on International Exchange of Professionals (Shanghai), at the invitation of the Capital University of Economics and Business (CUEB, Beijing): roundtable “A Meeting of Minds” on AI and data science in finance, and the CUEB session on data science and the digital economy.', ro: 'Expert invitat la CIEP 2026, 24th Conference on International Exchange of Professionals (Shanghai), la invitația Capital University of Economics and Business (CUEB, Beijing): masa rotundă „A Meeting of Minds” despre AI și data science în finanțe și sesiunea CUEB despre data science și economia digitală.', href: 'https://www.linkedin.com/feed/update/urn:li:activity:7526949182591561728/',
@@ -366,6 +368,40 @@ window.SITE = {
     // Conference participations, from the IDA team conference lists (Drive) and travel reports.
     // talk: true = presented by D. T. Pele; otherwise co-authored paper
     talks: [
+     {
+      "when": {
+       "en": "30 November 2026",
+       "ro": "30 noiembrie 2026"
+      },
+      "name": "Digital Finance for Supervision (MSCA DIGITAL workshop)",
+      "place": {
+       "en": "European Central Bank, Frankfurt am Main, Germany",
+       "ro": "Banca Centrală Europeană, Frankfurt am Main, Germania"
+      },
+      "items": [
+       {
+        "t": "AI Listening to Central Banks: From Words to Markets and Macroeconomic Outcomes",
+        "talk": true,
+        "note": {
+         "en": "With Antoaneta Amza, Rahul Tak and Ștefan-Daniel Caliman",
+         "ro": "Cu Antoaneta Amza, Rahul Tak și Ștefan-Daniel Caliman"
+        }
+       },
+       {
+        "t": "PhD Session 1: Explainable AI in Supervision and Regulation",
+        "talk": true,
+        "label": {
+         "en": "Session chair",
+         "ro": "Moderator"
+        }
+       }
+      ],
+      "href": "https://digital-ai-finance.github.io/digital-finance-supervision/",
+      "hrefLabel": {
+       "en": "Workshop website",
+       "ro": "Site-ul workshop-ului"
+      }
+     },
      {
       "when": {
        "en": "10–12 November 2026",
@@ -2086,7 +2122,7 @@ window.SITE = {
             cats: { all: 'Toate', journal: 'Articole în reviste', proc: 'Volume de conferință', chapter: 'Cărți și capitole', wp: 'Working papers' },
             search: 'Căutați titlu, autor, revistă…', bookLabel: 'Carte', chapterLabel: 'Capitol', inVolume: 'Capitol în:', inCollective: 'Capitol în volumul colectiv', eds: 'eds.', bestPaper: 'Best Paper Award', noResults: 'Nicio publicație găsită.',
             phdKicker: 'Coordonare de doctorat', phdTitle: 'Doctoranzi', phdIntro: 'Școala Doctorală Cibernetică și Statistică Economică, Academia de Studii Economice din București. Conducător de doctorat din 2019.', phdPapers: 'Lucrări comune', phdCurrent: 'Doctoranzi actuali', phdAlumni: 'Alți doctoranzi', phdDefended: 'Susținută', phdOngoing: 'În curs', phdThesis: 'Teza', phdTopicsTitle: 'Teme de doctorat propuse', phdTopicsIntro: 'Candidații interesați de aceste teme mă pot contacta:', phdNone: 'Lucrări comune în curs.',
-            talks: 'Conferințe și prezentări', talksKicker: 'Prezentări', talksIntro: 'Participări recente la conferințe și prezentări.', talkLabel: 'Prezentare', mapNote: (n, c) => `${n} conferințe, workshop-uri și prezentări invitate în ${c} orașe. Treceți cu mouse-ul peste un oraș pentru listă; măriți cu + / − (sau dublu clic) și trageți pentru a muta harta.`, netPapers: 'lucrări comune', netTitle: 'Rețeaua de coautori', netNote: (k, all) => `${k} coautori cu cel puțin două lucrări comune (din ${all} în total); liniile unesc coautorii care au publicat împreună cel puțin două lucrări. Treceți cu mouse-ul peste un nod pentru detalii.`, showAllTalks: n => `Arată toate conferințele (încă ${n})`, showFewerTalks: 'Arată mai puține', paperLabel: 'Lucrare', confSite: 'Site-ul conferinței',
+            talks: 'Conferințe și prezentări', talksKicker: 'Prezentări', talksIntro: 'Participări recente la conferințe și prezentări.', talkLabel: 'Prezentare', mapNote: (n, c) => `${n} de conferințe, workshop-uri și prezentări invitate în ${c} de orașe. Treceți cu mouse-ul peste un oraș pentru listă; măriți cu + / − (sau dublu clic) și trageți pentru a muta harta.`, netPapers: 'lucrări comune', netTitle: 'Rețeaua de coautori', netNote: (k, all) => `${k} coautori cu cel puțin două lucrări comune (din ${all} în total); liniile unesc coautorii care au publicat împreună cel puțin două lucrări. Treceți cu mouse-ul peste un nod pentru detalii.`, showAllTalks: n => `Arată toate conferințele (încă ${n})`, showFewerTalks: 'Arată mai puține', paperLabel: 'Lucrare', confSite: 'Site-ul conferinței',
             code: 'Cod și platforme', codeIntro: 'Codul fiecărei lucrări este public. Repository-uri și platforme selectate:',
             cv: 'Curriculum vitae', positions: 'Poziții', education: 'Educație', service: 'Activitate editorială și profesională', awards: 'Distincții',
             contact: 'Contact',

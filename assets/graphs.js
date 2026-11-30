@@ -18,7 +18,7 @@
         ['Copenhag|Denmark', 55.79, 12.52], ['Twente', 52.24, 6.85], ['Istanbul', 41.01, 28.98], ['Warsaw', 52.23, 21.01],
         ['Barcelona', 41.39, 2.17], ['Prague', 50.08, 14.44], ['Milan', 45.52, 9.21], ['London', 51.51, -0.12],
         ['Winterthur', 47.50, 8.72], ['Brașov|Brasov', 45.65, 25.61], ['Perugia', 43.11, 12.39], ['Karviná|Karvina', 49.85, 18.54],
-        ['Craiova', 44.32, 23.80], ['Dubai', 25.20, 55.27], ['Rotterdam', 51.92, 4.48], ['Hammamet', 36.40, 10.61], ['Pitești|Pitesti', 44.86, 24.87]
+        ['Craiova', 44.32, 23.80], ['Dubai', 25.20, 55.27], ['Rotterdam', 51.92, 4.48], ['Hammamet', 36.40, 10.61], ['Pitești|Pitesti', 44.86, 24.87], ['Frankfurt', 50.11, 8.70]
     ];
     const cityOf = c => {
         const txt = `${c.place.en || ''} ${c.place.ro || ''} ${c.name}`;
@@ -79,7 +79,7 @@
         ctl.append('button').attr('type', 'button').attr('aria-label', 'Zoom out').text('−').on('click', () => svg.transition().duration(300).call(zoom.scaleBy, 1 / 1.6));
         ctl.append('button').attr('type', 'button').attr('aria-label', 'Reset').html('&#8634;').on('click', () => svg.transition().duration(400).call(zoom.transform, start));
         ctl.append('button').attr('type', 'button').attr('aria-label', 'World').html('&#127760;').on('click', () => svg.transition().duration(400).call(zoom.transform, d3.zoomIdentity));
-        document.getElementById('talk-map-note').textContent = T.mapNote(S.talks.length, nCities);
+        document.getElementById('talk-map-note').textContent = T.mapNote(S.talks.length, pts.length);
     }
     const CITY_RO = { Bucharest: 'București', Copenhag: 'Copenhaga', Napoli: 'Napoli', Twente: 'Enschede (Twente)', Milan: 'Milano', Prague: 'Praga',
         Warsaw: 'Varșovia', London: 'Londra', Tokyo: 'Tokyo', Shanghai: 'Shanghai', Wrocław: 'Wrocław', Brașov: 'Brașov', Karviná: 'Karviná', Pitești: 'Pitești' };
