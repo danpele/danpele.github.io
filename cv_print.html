@@ -115,7 +115,7 @@
     h += `<h2>${L.proj}</h2>` + S.projects.map(p => { const [n, m, t] = p[LANG]; const [d, ...rest] = m.split(' · '); return entry(d, n, rest.join(' · '), t); }).join('');
     h += S.projectsMore.map(p => entry(p.y, p[LANG][0], '', p[LANG][1])).join('');
     h += `<h2>${L.net}</h2><ul class="plain">` + S.service[LANG].map(s => `<li>${s}</li>`).join('') + '</ul>';
-    h += `<h2>${L.aw}</h2><ul class="plain">` + S.awards[LANG].map(s => `<li>${esc(s)}</li>`).join('') + '</ul>';
+    h += `<h2>${L.aw}</h2><ul class="plain">` + S.awards[LANG].map(s => `<li>${esc(s.replace(/<span class="news-pics"[\s\S]*?<\/span>/g, '').replace(/<[^>]+>/g, ''))}</li>`).join('') + '</ul>';
     const J = P.filter(p => p.c === 'journal');
     h += `<h2>${L.jour}</h2><p class="desc">${L.pubsLine(P.length, J.length)} <a href="${pubsUrl}">${pubsUrl}</a></p>`;
     document.getElementById('cv').innerHTML = h;
