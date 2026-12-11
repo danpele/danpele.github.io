@@ -2006,6 +2006,8 @@ window.SITE = {
         { y: '2019–', en: ['PhD supervisor', 'Doctoral School of Cybernetics and Economic Statistics, ASE'], ro: ['Conducător de doctorat', 'Școala Doctorală Cibernetică și Statistică Economică, ASE'] },
         { y: '2022–', en: ['Senior Researcher I (CS I)', 'Institute for Economic Forecasting (IPE), Romanian Academy'], ro: ['Cercetător Științific I (CS I)', 'Institutul de Prognoză Economică (IPE), Academia Română'],
           d: { en: 'Head of the Department of Computer-Assisted Economic Research.', ro: 'Coordonator al Departamentului Cercetare Economică Asistată de Calculator.' } },
+        { y: '2023–2026', en: ['Deputy Director', 'IDA Institute Digital Assets, ASE (PNRR project, contract CN760046/23.05.2023)'], ro: ['Director adjunct', 'IDA Institute Digital Assets, ASE (proiect PNRR, contract CN760046/23.05.2023)'],
+          d: { en: 'Co-led, with Prof. Wolfgang Karl Härdle, a team of researchers from eight countries working on risk in financial and digital asset markets: 72 publications, 46 of them in Q1 and Q2 journals. Award of Excellence for Best Research Team, ASE (2026).', ro: 'Coordonarea, alături de Prof. Wolfgang Karl Härdle, a unei echipe de cercetători din opt țări care a studiat riscul pe piețele financiare și de active digitale: 72 de publicații, dintre care 46 în reviste Q1 și Q2. Premiul de excelență pentru cea mai bună echipă de cercetare, ASE (2026).' } },
         { y: '2001–2020', en: ['Teaching assistant (2001), assistant (2003), lecturer (2007), associate professor (2013)', 'ASE, Department of Statistics and Econometrics'], ro: ['Preparator (2001), asistent (2003), lector (2007), conferențiar (2013)', 'ASE, Departamentul de Statistică și Econometrie'] },
         { y: '2018–2019', en: ['Researcher, IRTG 1792 “High Dimensional Nonstationary Time Series”', 'Humboldt-Universität zu Berlin, with Prof. Wolfgang Karl Härdle'], ro: ['Cercetător, IRTG 1792 „High Dimensional Nonstationary Time Series”', 'Humboldt-Universität zu Berlin, cu Prof. Wolfgang Karl Härdle'] },
         { y: '2014', en: ['Visiting researcher', 'Research Data Center, Humboldt-Universität zu Berlin, with Prof. Wolfgang Karl Härdle (Quantlet platform)'], ro: ['Cercetător invitat', 'Research Data Center, Humboldt-Universität zu Berlin, cu Prof. Wolfgang Karl Härdle (platforma Quantlet)'],
@@ -2063,8 +2065,10 @@ window.SITE = {
                     ['Senior Researcher I (CS I)', 'Institute for Economic Forecasting (IPE), Romanian Academy', 'logo_acad.png', 'https://ipe.ro']],
             about: 'About', interests: 'Research interests',
             bio: [
-                'My research is on measuring and forecasting risk in financial markets: tail risk (Value at Risk and Expected Shortfall), information entropy, speculative bubbles and crashes, digital assets and energy markets.',
-                'More recently, I study how large language models and time-series foundation models can be used to forecast risk, partly in joint work with my PhD students and the partners of the MSCA Doctoral Network on Digital Finance.'
+                'I am a Professor in the Department of Statistics and Econometrics at the Bucharest University of Economic Studies (ASE), where I have taught since 2001, and Senior Researcher I at the Institute for Economic Forecasting of the Romanian Academy, where I head the Department of Computer-Assisted Economic Research. I studied mathematics and statistics at the University of Bucharest, received my PhD in Economics (Cybernetics and Statistics) from ASE in 2007 and my habilitation in 2019.',
+                'My research is on measuring and forecasting risk in financial markets: tail risk (Value at Risk and Expected Shortfall), information entropy, speculative bubbles and crashes, digital assets and energy markets. More recently, I study how large language models and time-series foundation models can be used to forecast risk, partly in joint work with my PhD students.',
+                'Much of this work comes from a long collaboration with Prof. Wolfgang Karl Härdle, which began at Humboldt-Universität zu Berlin (2014, 2018–2019). From 2023 to 2026 I was Deputy Director of the IDA Institute Digital Assets at ASE, a research team from eight countries funded through Romania’s Recovery and Resilience Plan. I am project director for ASE in the MSCA Doctoral Network Digital Finance and Associate Editor of Digital Finance (Springer).',
+                'Outside the university, I have worked as a statistical expert for the World Bank, the European Investment Bank and the European Commission, on tax policy, public procurement, disaster-risk financing and the minimum wage, and I am a member of the Romanian National Statistical Council. My courses (statistics, econometrics, time series and financial-markets modelling) are published as open websites, with code for every chart.'
             ],
             interestsList: ['Financial econometrics', 'Tail risk: VaR & ES', 'Information entropy', 'Digital assets', 'Bubbles & crashes', 'AI & LLMs in finance', 'Foundation models', 'Energy finance'],
             stats: { pubs: 'publications', journal: 'journal articles', courses: 'open courses', since: 'teaching at ASE since' },
@@ -2082,7 +2086,8 @@ window.SITE = {
             code: 'Code and platforms', codeIntro: 'The code behind every paper is public. Selected repositories and platforms:',
             cv: 'Curriculum vitae', positions: 'Positions', education: 'Education', service: 'Editorial and professional service', awards: 'Awards',
             contact: 'Contact',
-            contactText: 'Department of Statistics and Econometrics, Bucharest University of Economic Studies, Bucharest, Romania. E-mail: <a href="mailto:danpele@ase.ro">danpele@ase.ro</a>.',
+            addressLine: 'Bucharest University of Economic Studies, Piața Romană 6, Sector 1, 010374 Bucharest, Romania',
+            contactText: 'Department of Statistics and Econometrics, Bucharest University of Economic Studies, Piața Romană 6, Sector 1, 010374 Bucharest, Romania. E-mail: <a href="mailto:danpele@ase.ro">danpele@ase.ro</a>.',
             footer: 'Daniel Traian Pele',
             motto: 'Poor is the pupil who does not surpass his master.',
             lamp: 'Daco-Roman oil lamp, 2nd–4th century AD, found near Gura-Padinii (Romanați, today Olt county)',
@@ -2109,8 +2114,10 @@ window.SITE = {
                     ['Cercetător Științific I (CS I)', 'Institutul de Prognoză Economică (IPE), Academia Română', 'logo_acad.png', 'https://ipe.ro']],
             about: 'Despre', interests: 'Domenii de cercetare',
             bio: [
-                'Cercetarea mea se ocupă de măsurarea și prognoza riscului pe piețele financiare: riscul extrem (Value at Risk și Expected Shortfall), entropia informațională, bulele speculative și crahurile, activele digitale și piețele de energie.',
-                'Mai recent, studiez cum pot fi folosite modelele mari de limbaj și time-series foundation models în prognoza riscului. O parte din aceste cercetări le fac împreună cu doctoranzii mei și cu partenerii din rețeaua doctorală MSCA Digital Finance.'
+                'Sunt profesor universitar la Departamentul de Statistică și Econometrie al Academiei de Studii Economice din București (ASE), unde predau din 2001, și Cercetător Științific I la Institutul de Prognoză Economică al Academiei Române, unde coordonez Departamentul Cercetare Economică Asistată de Calculator. Am studiat matematica și statistica la Universitatea din București, am obținut doctoratul în Economie (Cibernetică și Statistică) la ASE în 2007 și abilitarea în 2019.',
+                'Cercetarea mea se ocupă de măsurarea și prognoza riscului pe piețele financiare: riscul extrem (Value at Risk și Expected Shortfall), entropia informațională, bulele speculative și crahurile, activele digitale și piețele de energie. Mai recent, studiez cum pot fi folosite modelele mari de limbaj și time-series foundation models în prognoza riscului, o parte din aceste cercetări fiind făcute împreună cu doctoranzii mei.',
+                'Multe dintre aceste lucrări provin dintr-o colaborare de lungă durată cu Prof. Wolfgang Karl Härdle, începută la Humboldt-Universität zu Berlin (2014, 2018–2019). Între 2023 și 2026 am fost director adjunct al IDA Institute Digital Assets din ASE, o echipă de cercetători din opt țări finanțată prin Planul Național de Redresare și Reziliență. Sunt director de proiect din partea ASE în rețeaua doctorală MSCA Digital Finance și editor asociat al revistei Digital Finance (Springer).',
+                'În afara universității, am lucrat ca expert statistician pentru Banca Mondială, Banca Europeană de Investiții și Comisia Europeană, pe teme precum politica fiscală, achizițiile publice, finanțarea riscului de dezastre și salariul minim, și sunt membru al Consiliului Statistic Național. Cursurile mele (statistică, econometrie, serii de timp și modelarea piețelor financiare) sunt publicate ca site-uri deschise, cu cod pentru fiecare grafic.'
             ],
             interestsList: ['Econometrie financiară', 'Tail risk: VaR și ES', 'Entropie informațională', 'Active digitale', 'Bule și crahuri', 'AI și LLM-uri în finanțe', 'Foundation models', 'Energy finance'],
             stats: { pubs: 'publicații', journal: 'articole în reviste', courses: 'cursuri deschise', since: 'la ASE din' },
@@ -2128,7 +2135,8 @@ window.SITE = {
             code: 'Cod și platforme', codeIntro: 'Codul fiecărei lucrări este public. Repository-uri și platforme selectate:',
             cv: 'Curriculum vitae', positions: 'Poziții', education: 'Educație', service: 'Activitate editorială și profesională', awards: 'Distincții',
             contact: 'Contact',
-            contactText: 'Departamentul de Statistică și Econometrie, Academia de Studii Economice din București, România. E-mail: <a href="mailto:danpele@ase.ro">danpele@ase.ro</a>.',
+            addressLine: 'Academia de Studii Economice din București, Piața Romană 6, Sector 1, 010374 București, România',
+            contactText: 'Departamentul de Statistică și Econometrie, Academia de Studii Economice din București, Piața Romană 6, Sector 1, 010374 București, România. E-mail: <a href="mailto:danpele@ase.ro">danpele@ase.ro</a>.',
             footer: 'Daniel Traian Pele',
             motto: 'Trist este discipolul care nu își depășește maestrul.',
             lamp: 'Opaiț daco-roman din secolele II–IV, descoperit lângă Gura-Padinii (Romanați, astăzi Olt)',

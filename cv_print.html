@@ -65,7 +65,7 @@
               digitalSelf: 'Self-assessment (Europass digital competence grid): proficient user in information processing, communication, content creation, safety and problem solving.',
               org: 'Organisational skills', orgV: ['Founded the SAS Centre of Excellence at ASE Bucharest.', 'Organised the AIDA Conference 2026 (AI and Digital Assets in Energy and Finance, Bucharest) and the workshop “AI, Digital Assets and the Future of Energy Finance” (2024); minitrack chair at ICBE.', 'Project director for ASE in the MSCA Doctoral Network DIGITAL and co-leader of Work Package 4.'], digital: 'Digital skills', digitalV: 'Statistical and econometric software: SAS, R, MATLAB, SPSS, EViews, Stata. Programming and data science: Python (pandas, statsmodels, scikit-learn, PyTorch), Jupyter and Google Colab. Scientific writing and reproducible research: LaTeX and Beamer, Git and GitHub, Quantlet. Microsoft Office.',
               proj: 'Projects', net: 'Networks and memberships', aw: 'Honours and awards', jour: 'Publications', pubsLine: (n, j) => `${n} publications, of which ${j} journal articles; full list with links and BibTeX:`, now: 'Current',
-              address: 'Address', phone: 'Phone', email: 'E-mail', web: 'Website', ids: 'Profiles', addressV: 'Bucharest University of Economic Studies, Bucharest, Romania',
+              address: 'Address', phone: 'Phone', email: 'E-mail', web: 'Website', ids: 'Profiles', addressV: T => T.addressLine,
               more: n => `The complete list of ${n} publications (proceedings, books, chapters, working papers), with links and BibTeX:` },
         ro: { about: 'Despre mine', work: 'Experiență profesională', edu: 'Educație și formare', lang: 'Competențe lingvistice', mother: 'Limba maternă', other: 'Alte limbi',
               motherV: 'română', grid: ['Ascultare', 'Citire', 'Conversație', 'Discurs oral', 'Scriere'],
@@ -74,7 +74,7 @@
               digitalSelf: 'Autoevaluare (grila Europass de competențe digitale): utilizator experimentat la procesarea informației, comunicare, creare de conținut, securitate și rezolvarea de probleme.',
               org: 'Competențe organizaționale', orgV: ['Înființarea Centrului de Excelență SAS din ASE București.', 'Organizarea AIDA Conference 2026 (AI and Digital Assets in Energy and Finance, București) și a workshop-ului „AI, Digital Assets and the Future of Energy Finance” (2024); chair de minitrack la ICBE.', 'Director de proiect din partea ASE în rețeaua doctorală MSCA DIGITAL și co-lider al pachetului de lucru 4.'], digital: 'Competențe digitale', digitalV: 'Software statistic și econometric: SAS, R, MATLAB, SPSS, EViews, Stata. Programare și data science: Python (pandas, statsmodels, scikit-learn, PyTorch), Jupyter și Google Colab. Redactare științifică și cercetare reproductibilă: LaTeX și Beamer, Git și GitHub, Quantlet. Microsoft Office.',
               proj: 'Proiecte', net: 'Rețele și afilieri profesionale', aw: 'Distincții și premii', jour: 'Publicații', pubsLine: (n, j) => `${n} de publicații, dintre care ${j} de articole în reviste; lista completă, cu linkuri și BibTeX:`, now: 'Prezent',
-              address: 'Adresă', phone: 'Telefon', email: 'E-mail', web: 'Site', ids: 'Profiluri', addressV: 'Academia de Studii Economice din București, București, România',
+              address: 'Adresă', phone: 'Telefon', email: 'E-mail', web: 'Site', ids: 'Profiluri', addressV: T => T.addressLine,
               more: n => `Lista completă a celor ${n} de publicații (volume de conferință, cărți, capitole, working papers), cu linkuri și BibTeX:` }
     }[LANG];
     const RO = LANG === 'ro';
@@ -99,10 +99,10 @@
 
     let h = `<header><img src="assets/photo.jpg" alt=""><div><h1>Daniel Traian Pele</h1><p class="info">
         ${T.roles.map(r => `${esc(r[0])}, ${esc(r[1])}`).join('<br>')}<br>
-        <b>${L.address}:</b> ${esc(L.addressV)}<br>
+        <b>${L.address}:</b> ${esc(L.addressV(T))}<br>
         <b>${L.phone}:</b> <a href="tel:+40745016813">(+40) 745 016 813</a> &nbsp; <b>${L.email}:</b> <a href="mailto:danpele@ase.ro">danpele@ase.ro</a> &nbsp; <b>${L.web}:</b> <a href="https://danpele.github.io">danpele.github.io</a><br>
         <b>${L.ids}:</b> <a href="https://orcid.org/0000-0002-5891-5495">ORCID 0000-0002-5891-5495</a> · <a href="https://scholar.google.com/citations?user=8dmnNZ4AAAAJ">Google Scholar</a> · <a href="https://github.com/danpele">GitHub</a></p></div></header>`;
-    h += `<h2>${L.about}</h2>` + T.bio.slice(1).map(p => `<p class="about">${esc(p)}</p>`).join('');
+    h += `<h2>${L.about}</h2>` + T.bio.map(p => `<p class="about">${esc(p)}</p>`).join('');
     const work = S.positions.slice().sort((a, b) => start(b.y) - start(a.y) || (/–$/.test(b.y) - /–$/.test(a.y)));
     h += `<h2>${L.work}</h2>` + work.map(e => entry(e.y, e[LANG][0], e[LANG][1], e.d && e.d[LANG])).join('');
     h += `<h2>${L.edu}</h2>` + S.education.map(e => entry(e.y, e[LANG][0], e[LANG][1], (L.eduD[e.y] || [])[RO ? 1 : 0])).join('');

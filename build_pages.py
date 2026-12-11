@@ -56,6 +56,7 @@ PERSON = {
     'sameAs': ['https://scholar.google.com/citations?user=8dmnNZ4AAAAJ', 'https://orcid.org/0000-0002-5891-5495',
                'https://github.com/danpele', 'https://www.researchgate.net/profile/Daniel_Traian_Pele',
                'https://www.linkedin.com/in/daniel-traian-pele-4a73a49/'],
+    'address': {'@type': 'PostalAddress', 'streetAddress': 'Piața Romană 6, Sector 1', 'postalCode': '010374', 'addressLocality': 'Bucharest', 'addressCountry': 'RO'},
     'knowsAbout': ['Financial econometrics', 'Value at Risk', 'Expected Shortfall', 'Digital assets', 'Machine learning in finance', 'Large language models'],
 }
 

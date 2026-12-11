@@ -198,7 +198,7 @@
             $('cv-pubs-note').innerHTML = `${T.cvPubsNote(PUBS.length)} <a href="${pageUrl('publications')}">${T.cvPubsLink}</a>.`;
             $('cv-pdf').href = `assets/CV_Daniel_Traian_Pele_${LANG.toUpperCase()}.pdf`;
             $('cv-contact').innerHTML = T.roles.map(r => `${esc(r[0])}, ${esc(r[1])}`).join('<br>') +
-                `<br><a href="mailto:danpele@ase.ro">danpele@ase.ro</a> · <a href="https://danpele.github.io">danpele.github.io</a> · ORCID 0000-0002-5891-5495`;
+                `<br>${esc(T.addressLine)}<br><a href="mailto:danpele@ase.ro">danpele@ase.ro</a> · <a href="https://danpele.github.io">danpele.github.io</a> · ORCID 0000-0002-5891-5495`;
         }
         if (has('page-title')) { $('page-title').textContent = T.pageTitles[PAGE]; $('page-lead').textContent = T.pageLeads[PAGE]; }
 
