@@ -13,7 +13,7 @@
     * { box-sizing: border-box; }
     body { margin: 0; font-family: 'Open Sans', Arial, sans-serif; font-size: 9.3pt; line-height: 1.45; color: #222; }
     .page { max-width: 180mm; margin: 0 auto; }
-    a { color: #0B4DA2; text-decoration: none; }
+    a { color: #0B4DA2; text-decoration: underline; text-decoration-color: #A9BDDB; text-underline-offset: 1.5pt; }
     header { display: flex; gap: 7mm; align-items: flex-start; margin-bottom: 4mm; }
     header img { width: 30mm; height: 36mm; object-fit: cover; border-radius: 2mm; }
     h1 { font-size: 21pt; font-weight: 700; margin: 0 0 1.5mm; color: #1B1B1B; letter-spacing: 0.2pt; }
@@ -89,8 +89,14 @@
         : /Corabia/.test(t) ? 'Corabia, ' + (RO ? 'România' : 'Romania')
         : /ASE|Bucure|Bucharest|IPE|Ipsos/.test(t) ? (RO ? 'București, România' : 'Bucharest, Romania') : '';
     const when = y => esc(y.replace(/\s*–\s*/, ' – ').replace(/ – $/, ' – ' + L.now).replace(/(present|prezent)/, L.now));
-    const entry = (y, what, where, desc) => `<div class="entry"><div class="when">${when(y)}${place(where + ' ' + (desc || '')) ? `<span class="place">${esc(place(where + ' ' + (desc || '')))}</span>` : ''}</div>` +
-        `<div class="what">${esc(what)}</div>${where ? `<div class="where">${esc(where)}</div>` : ''}${desc ? `<p class="desc">${esc(desc)}</p>` : ''}</div>`;
+    const lnk = (txt, href) => href ? `<a href="${href}">${esc(txt)}</a>` : esc(txt);
+    const ORGS = [[/IDA Institute Digital Assets/, 'https://www.theida.net'], [/Institute for Economic Forecasting|Institutul de Prognoză/, 'https://ipe.ro'],
+        [/Doctoral School|Școala Doctorală/, 'https://doctorat.ase.ro/programe/cibernetica-si-statistica-economica/'], [/Humboldt/, 'https://www.hu-berlin.de'],
+        [/^(The World Bank|Banca Mondială)/, 'https://www.worldbank.org'], [/ICMA Centre/, 'https://www.icmacentre.ac.uk'], [/University of Bucharest|Universitatea din București/, 'https://unibuc.ro'],
+        [/^(Bucharest University of Economic Studies|Academia de Studii Economice|ASE)/, 'https://www.ase.ro']];
+    const orgHref = t => (ORGS.find(([r]) => r.test(t)) || [])[1];
+    const entry = (y, what, where, desc, href) => `<div class="entry"><div class="when">${when(y)}${place(where + ' ' + (desc || '')) ? `<span class="place">${esc(place(where + ' ' + (desc || '')))}</span>` : ''}</div>` +
+        `<div class="what">${lnk(what, href)}</div>${where ? `<div class="where">${lnk(where, orgHref(where))}</div>` : ''}${desc ? `<p class="desc">${esc(desc)}</p>` : ''}</div>`;
     const start = y => parseInt(y, 10);
     const me = n => /\bPele$/i.test(n) && /Daniel|Dan|D\. ?T/i.test(n);
     const pub = p => `<li>${p.a.map(n => me(n) ? `<span class="me">${esc(n)}</span>` : esc(n)).join(', ')} (${p.y}). ${esc(p.t)}. <i>${esc(p.v)}</i>` +
@@ -112,10 +118,10 @@
         `</table><p class="cnote">${L.cefr}</p></div>`;
     h += `<h2>${L.digital}</h2><p class="desc">${esc(L.digitalV)}</p><p class="desc">${esc(L.digitalSelf)}</p>`;
     h += `<h2>${L.org}</h2><ul class="plain">` + L.orgV.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>';
-    h += `<h2>${L.proj}</h2>` + S.projects.map(p => { const [n, m, t] = p[LANG]; const [d, ...rest] = m.split(' · '); return entry(d, n, rest.join(' · '), t); }).join('');
+    h += `<h2>${L.proj}</h2>` + S.projects.map(p => { const [n, m, t] = p[LANG]; const [d, ...rest] = m.split(' · '); return entry(d, n, rest.join(' · '), t, p.href); }).join('');
     h += S.projectsMore.map(p => entry(p.y, p[LANG][0], '', p[LANG][1])).join('');
-    h += `<h2>${L.net}</h2><ul class="plain">` + S.service[LANG].map(s => `<li>${s}</li>`).join('') + '</ul>';
-    h += `<h2>${L.aw}</h2><ul class="plain">` + S.awards[LANG].map(s => `<li>${esc(s.replace(/<span class="news-pics"[\s\S]*?<\/span>/g, '').replace(/<[^>]+>/g, ''))}</li>`).join('') + '</ul>';
+    h += `<h2>${L.net}</h2><ul class="plain">` + S.service[LANG].map(s => `<li>${s.replace('<em>Digital Finance</em> (Springer)', '<a href="https://link.springer.com/journal/42521"><em>Digital Finance</em> (Springer)</a>').replace(/COST Action CA19130|Acțiunea COST CA19130/, m => `<a href="https://www.cost.eu/actions/CA19130/">${m}</a>`)}</li>`).join('') + '</ul>';
+    h += `<h2>${L.aw}</h2><ul class="plain">` + S.awards[LANG].map(s => `<li>${s.replace(/<span class="news-pics"[\s\S]*?<\/span>/g, '').replace(/ target="_blank" rel="noopener"/g, '')}</li>`).join('') + '</ul>';
     const J = P.filter(p => p.c === 'journal');
     h += `<h2>${L.jour}</h2><p class="desc">${L.pubsLine(P.length, J.length)} <a href="${pubsUrl}">${pubsUrl}</a></p>`;
     document.getElementById('cv').innerHTML = h;
